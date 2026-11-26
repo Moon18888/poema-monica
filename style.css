@@ -1,0 +1,99 @@
+:root {
+  --vino-oscuro: #1c050d;
+  --vino: #4a0e1f;
+  --vino-claro: #7a1a33;
+  --oro: #f4c15d;
+  --oro-claro: #ffe2a0;
+  --crema: #f7ead9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--vino-claro) 0%, var(--vino) 45%, var(--vino-oscuro) 100%);
+  background-attachment: fixed;
+  color: var(--crema);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+/* Sol */
+.sol {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--oro-claro) 0%, var(--oro) 35%, rgba(244, 193, 93, 0) 70%);
+  filter: blur(6px);
+  opacity: 0.9;
+  animation: respirar 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes respirar {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
+  50%      { transform: translateX(-50%) scale(1.08); opacity: 1; }
+}
+
+main {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 170px 24px 90px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--oro);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  margin-bottom: 14px;
+}
+
+/* Línea decorativa: del vino al oro */
+h1::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 2px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg, transparent, var(--oro), var(--vino-claro), transparent);
+}
+
+.poema { margin-top: 40px; }
+
+.poema p {
+  font-size: clamp(1.2rem, 4.2vw, 1.55rem);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: aparecer 1.2s ease forwards;
+  animation-delay: calc(var(--i) * 0.9s);
+}
+
+.poema .final {
+  margin-top: 2.5rem;
+  font-size: clamp(1.5rem, 5.5vw, 2rem);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--oro);
+  text-shadow: 0 0 22px rgba(244, 193, 93, 0.45);
+}
+
+@keyframes aparecer {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol { animation: none; }
+  .poema p { animation: none; opacity: 1; transform: none; }
+}
